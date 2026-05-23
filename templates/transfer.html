@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capital Transfer | VELA</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --rose: #D4A99A;
+            --ivory: #F9F9F9;
+            --dark-bg: #0A0A0A;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--ivory);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Luxury Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #0D0D0D;
+            border-right: 1px solid var(--glass-border);
+            padding: 50px 30px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            color: var(--gold);
+            margin-bottom: 60px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li { margin-bottom: 15px; }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+            background: var(--glass);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 340px;
+            padding: 80px 60px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .transfer-container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header-section {
+            margin-bottom: 50px;
+        }
+
+        .header-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-style: italic;
+            margin: 0;
+            color: white;
+        }
+
+        .liquidity-pill {
+            display: inline-block;
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            margin-top: 15px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        /* High Standard Form */
+        .glass-form {
+            background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(0,0,0,0));
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 35px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--rose);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .input-elegant {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            color: white;
+            font-size: 18px;
+            font-family: 'Outfit', sans-serif;
+            transition: 0.4s;
+            outline: none;
+        }
+
+        .input-elegant:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        .pin-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .pin-field {
+            width: 100%;
+            text-align: center;
+            letter-spacing: 15px;
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .btn-execute {
+            width: 100%;
+            background: var(--gold);
+            color: black;
+            border: none;
+            padding: 22px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 20px;
+        }
+
+        .btn-execute:hover {
+            background: #E0B56D;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.2);
+        }
+
+        .status-msg {
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .status-error { background: rgba(255,0,0,0.1); color: #ff4c4c; border: 1px solid rgba(255,0,0,0.2); }
+        .status-success { background: rgba(0,255,0,0.1); color: #4caf50; border: 1px solid rgba(0,255,0,0.2); }
+
+        .status-success { background: rgba(0,255,0,0.1); color: #4caf50; border: 1px solid rgba(0,255,0,0.2); }
+
+        /* Mobile Optimization */
+        @media (max-width: 1024px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: auto; position: relative;
+                padding: 30px 20px; border-right: none; border-bottom: 1px solid var(--glass-border);
+            }
+            .nav-links { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 10px; }
+            .nav-links li { margin-bottom: 0; }
+            .nav-links a { white-space: nowrap; padding: 10px 15px; font-size: 11px; }
+            .main-content { margin-left: 0; padding: 40px 20px; }
+            .glass-form { padding: 30px 20px; }
+            .header-section h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <a href="{{ url_for('dashboard') }}" class="logo">VELA</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('transfer') }}" class="active">Transfers</a></li>
+            <li><a href="{{ url_for('savings') }}">Savings Circle</a></li>
+            <li><a href="{{ url_for('insights') }}">Wealth Insights</a></li>
+            <li><a href="{{ url_for('security') }}">Security</a></li>
+            <li style="margin-top: auto;"><a href="{{ url_for('logout') }}" style="color: #ff4c4c; opacity: 0.6;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="transfer-container">
+            <div class="header-section">
+                <h1>Transfer Capital</h1>
+                <div class="liquidity-pill">Current Liquidity: ₦{{ "{:,.2f}".format(account.balance) }}</div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="status-msg status-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('transfer') }}" method="POST" class="glass-form" autocomplete="off">
+                <div class="form-group">
+                    <label>Recipient Account Number</label>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <input type="text" id="recipient_acc" name="recipient" class="input-elegant" required placeholder="VELA0000000000" autocomplete="off" style="flex: 1;">
+                        <div onclick="openQR()" style="cursor: pointer; padding: 10px; border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center;" title="Show My QR">
+                            <img src="{{ url_for('static', filename='assets/images/my_qr.png') }}" style="width: 25px; filter: grayscale(1) invert(1); opacity: 0.5;" alt="Scan">
+                        </div>
+                    </div>
+                    <div id="recipient_name" style="font-size: 11px; color: var(--gold); margin-top: 10px; height: 15px; letter-spacing: 1px; font-weight: 600; text-transform: uppercase;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Transfer Amount (₦)</label>
+                    <input type="number" step="0.01" name="amount" class="input-elegant" required placeholder="0.00" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label>Transaction Purpose</label>
+                    <input type="text" name="purpose" class="input-elegant" placeholder="e.g. Relocation of Assets" autocomplete="off">
+                </div>
+
+                <!-- PIN SECTION -->
+                <div class="form-group" style="background: rgba(197, 160, 89, 0.05); padding: 30px; border-radius: 20px; border: 1px solid rgba(197, 160, 89, 0.1);">
+                    <label style="color: var(--gold); margin-bottom: 20px;">Secure Transaction PIN</label>
+                    <input type="password" name="pin" maxlength="4" class="input-elegant pin-field" required placeholder="••••" autocomplete="new-password">
+                    <p style="font-size: 10px; color: #555; margin-top: 15px; text-align: center; letter-spacing: 1px;">DEFAULT PIN: 1234</p>
+                </div>
+
+                <button type="submit" class="btn-execute">AUTHORIZE TRANSFER</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- QR MODAL -->
+    <div id="qrModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(10px);">
+        <div style="background: #111; padding: 40px; border-radius: 30px; border: 1px solid var(--gold); text-align: center; max-width: 90%; position: relative;">
+            <button onclick="closeQR()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 24px; cursor: pointer;">&times;</button>
+            <h2 style="font-family: 'Playfair Display', serif; color: white; margin-bottom: 30px;">Your VELA Identity</h2>
+            <img src="{{ url_for('static', filename='assets/images/my_qr.png') }}" style="width: 250px; border-radius: 20px; box-shadow: 0 0 50px rgba(197, 160, 89, 0.2);" alt="My QR">
+            <p style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 11px; margin-top: 25px;">Scan to send capital to this vault</p>
+        </div>
+    </div>
+
+    <script>
+        const accInput = document.getElementById('recipient_acc');
+        const nameDisplay = document.getElementById('recipient_name');
+
+        accInput.addEventListener('input', async (e) => {
+            const accNum = e.target.value.trim();
+            if (accNum.length >= 10) {
+                try {
+                    const response = await fetch(`/get_recipient_name/${accNum}`);
+                    const data = await response.json();
+                    if (data.success) {
+                        nameDisplay.textContent = `RECIPIENT: ${data.name}`;
+                        nameDisplay.style.color = 'var(--gold)';
+                    } else {
+                        nameDisplay.textContent = 'UNAUTHORIZED ACCOUNT';
+                        nameDisplay.style.color = '#ff4c4c';
+                    }
+                } catch (err) {
+                    nameDisplay.textContent = '';
+                }
+            } else {
+                nameDisplay.textContent = '';
+            }
+        });
+
+        function openQR() {
+            document.getElementById('qrModal').style.display = 'flex';
+        }
+        function closeQR() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

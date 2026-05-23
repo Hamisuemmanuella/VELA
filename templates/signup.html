@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply | VELA</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#C5A059">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-gradient: linear-gradient(135deg, #C5A059 0%, #F1D191 50%, #C5A059 100%);
+            --dark-bg: #0A0A0A;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: var(--dark-bg);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        .split-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Left Side: The Manifesto */
+        .manifesto-side {
+            flex: 1;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 60px;
+            border-right: 1px solid var(--glass-border);
+            align-items: flex-end;
+        }
+
+        .manifesto-content { 
+            max-width: 500px; 
+            text-align: right;
+        }
+
+        .gold-line { width: 60px; height: 2px; background: var(--gold); margin-bottom: 30px; margin-left: auto; }
+        .manifesto-label { font-size: 12px; letter-spacing: 6px; color: var(--gold); text-transform: uppercase; margin-bottom: 40px; }
+        .manifesto-text { font-family: 'Playfair Display', serif; font-size: 3.5rem; line-height: 1.2; color: white; font-style: italic; margin: 0; }
+        .manifesto-text span { color: var(--gold); }
+        .manifesto-author { margin-top: 40px; font-size: 12px; letter-spacing: 3px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+
+        /* Right Side: The Luxury Form */
+        .form-side {
+            flex: 1;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0D0D0D 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 60px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            text-align: left;
+        }
+
+        .logo-emblem {
+            width: 60px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.3));
+        }
+
+        .login-card h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .input-luxury {
+            width: 100%;
+            background: transparent;
+            padding: 18px;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-family: 'Outfit', sans-serif;
+            box-sizing: border-box;
+            transition: 0.3s;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .input-luxury:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(197, 160, 89, 0.05);
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.1);
+        }
+
+        .btn-gold-gloss {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold-gloss:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+        }
+
+        .footer-links {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .pill-link {
+            padding: 8px 25px;
+            border: 1px solid #333;
+            border-radius: 100px;
+            color: #888;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .pill-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .status-msg {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .status-error { background: rgba(255,0,0,0.1); color: #ff4c4c; border: 1px solid rgba(255,0,0,0.2); }
+        .status-success { background: rgba(0,255,0,0.1); color: #4caf50; border: 1px solid rgba(0,255,0,0.2); }
+
+        @media (max-width: 1024px) {
+            .manifesto-side { display: none; }
+            .form-side { flex: 1; padding: 40px 30px; }
+            body, html { overflow-y: auto; }
+            .login-card h2 { font-size: 1.8rem; margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="split-container">
+        <!-- LEFT: THE VELA CODE -->
+        <div class="manifesto-side">
+            <div class="manifesto-content">
+                <div class="gold-line"></div>
+                <div class="manifesto-label">The Future of Wealth</div>
+                <h1 class="manifesto-text">
+                    “The foundation of <br>
+                    freedom is built <br>
+                    <span>exclusively</span> <br>
+                    in the dark.”
+                </h1>
+                <div class="manifesto-author">— THE VELA CODE —</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: LUXURY SIGNUP -->
+        <div class="form-side">
+            <div class="login-card">
+                <img src="{{ url_for('static', filename='favicon.png') }}" class="logo-emblem" alt="VELA">
+                <h2>Begin Your Journey</h2>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="status-msg status-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('signup') }}" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <input type="text" name="first_name" class="input-luxury" required placeholder="First Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="last_name" class="input-luxury" required placeholder="Last Name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" class="input-luxury" required placeholder="Primary Email Address">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" class="input-luxury" required placeholder="Master Password">
+                    </div>
+                    <button type="submit" class="btn-gold-gloss">CREATE YOUR VAULT</button>
+                </form>
+
+                <div class="footer-links">
+                    <a href="{{ url_for('login') }}" class="pill-link">Already a member? Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

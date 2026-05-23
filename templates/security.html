@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Vault | VELA</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --rose: #D4A99A;
+            --ivory: #F9F9F9;
+            --dark-bg: #0A0A0A;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--ivory);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Luxury Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #0D0D0D;
+            border-right: 1px solid var(--glass-border);
+            padding: 50px 30px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            color: var(--gold);
+            margin-bottom: 60px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li { margin-bottom: 15px; }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 340px;
+            padding: 80px 80px;
+            flex: 1;
+        }
+
+        .header-section {
+            margin-bottom: 80px;
+        }
+
+        .header-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .security-card {
+            background: #111;
+            border: 1px solid var(--glass-border);
+            padding: 50px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-label {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .input-minimal {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-minimal:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        .btn-update {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .btn-update:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #4caf50;
+            letter-spacing: 1px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #4caf50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .status-msg {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            font-size: 13px;
+        }
+        .status-error { background: rgba(255,0,0,0.1); color: #ff4c4c; border: 1px solid rgba(255,0,0,0.2); }
+        .status-success { background: rgba(197, 160, 89, 0.1); color: var(--gold); border: 1px solid rgba(197, 160, 89, 0.2); }
+
+        /* Mobile Optimization */
+        @media (max-width: 1024px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: auto; position: relative;
+                padding: 30px 20px; border-right: none; border-bottom: 1px solid var(--glass-border);
+            }
+            .nav-links { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 10px; }
+            .nav-links li { margin-bottom: 0; }
+            .nav-links a { white-space: nowrap; padding: 10px 15px; font-size: 11px; }
+            .main-content { margin-left: 0; padding: 40px 20px; }
+            .security-grid { grid-template-columns: 1fr; }
+            .security-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <a href="{{ url_for('dashboard') }}" class="logo">VELA</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('transfer') }}">Transfers</a></li>
+            <li><a href="{{ url_for('savings') }}">Savings Circle</a></li>
+            <li><a href="{{ url_for('insights') }}">Wealth Insights</a></li>
+            <li><a href="{{ url_for('security') }}" class="active">Security</a></li>
+            <li style="margin-top: auto;"><a href="{{ url_for('logout') }}" style="color: #ff4c4c; opacity: 0.6;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="header-section">
+            <h1>Security Vault</h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="status-msg status-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="security-grid">
+            <!-- PASSWORD UPDATE -->
+            <div class="security-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px;">
+                    <span class="card-label" style="margin-bottom: 0;">Identity Protocols</span>
+                    <img src="{{ url_for('static', filename='assets/images/default_dp.png') }}" style="width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--gold); object-fit: cover;" alt="Identity">
+                </div>
+                <form action="{{ url_for('security') }}" method="POST">
+                    <input type="hidden" name="action" value="update_password">
+                    <div class="form-group">
+                        <label>New Access Password</label>
+                        <input type="password" name="new_password" class="input-minimal" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-update">ROTATE PASSWORD</button>
+                </form>
+                <div class="status-badge">
+                    <div class="dot"></div>
+                    <span>Biometric Sync Active</span>
+                </div>
+            </div>
+
+            <!-- PIN UPDATE -->
+            <div class="security-card">
+                <span class="card-label">Vault Protection</span>
+                <form action="{{ url_for('security') }}" method="POST">
+                    <input type="hidden" name="action" value="update_pin">
+                    <div class="form-group">
+                        <label>New 4-Digit Vault PIN</label>
+                        <input type="password" name="new_pin" maxlength="4" class="input-minimal" required placeholder="••••">
+                    </div>
+                    <button type="submit" class="btn-update">UPDATE PIN</button>
+                </form>
+                <div class="status-badge">
+                    <div class="dot"></div>
+                    <span>Authorized Transactions Only</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

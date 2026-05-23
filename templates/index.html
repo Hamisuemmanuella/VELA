@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELA | Luxury Digital Banking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#C5A059">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(() => console.log('VELA PWA Active'))
+                    .catch((err) => console.log('SW Error', err));
+            });
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="VELA Logo">
+            VELA
+        </a>
+        <div class="nav-links">
+            <a href="#about">Philosophy</a>
+            <a href="#features">Ecosystem</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('signup') }}" class="btn">Apply Now</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="luxury-serif">Financial Elegance.</h1>
+        <p>Private banking redefined for the modern independent woman. Experience cinematic wealth management with VELA.</p>
+        <div class="hero-card-container">
+            <div class="hero-card"></div>
+        </div>
+        <div style="margin-top: 3rem;">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">Join the Circle</a>
+        </div>
+    </section>
+
+    <section id="features" style="padding: 100px 5%; text-align: center;">
+        <h2 style="font-size: 3rem; margin-bottom: 4rem;">Signature Ecosystem</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="glass-card">
+                <h3 style="color: var(--gold);">Wealth Architect</h3>
+                <p>AI-driven insights tailored to your ambitious goals.</p>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--gold);">Pink Tax Tracker</h3>
+                <p>Monitor and minimize gender-based price disparities.</p>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--gold);">Miss Independence</h3>
+                <p>Our proprietary credit system designed for your autonomy.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 5%; text-align: center; border-top: 1px solid var(--glass-border);">
+        <p style="color: var(--rose);">&copy; 2026 VELA Private Banking. All Rights Reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | VELA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav style="padding: 1.5rem 5%;">
+        <a href="/" class="logo">VELA ADMIN</a>
+        <div class="nav-links">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div style="padding: 8rem 5% 2rem;">
+        <h1 class="luxury-serif" style="font-size: 3rem; margin-bottom: 2rem;">Ecosystem Oversight</h1>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem;">
+            <div class="glass-card">
+                <h3 style="color: var(--rose);">Total Members</h3>
+                <div style="font-size: 2.5rem; margin-top: 0.5rem;">{{ data['user_count'] }}</div>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--rose);">Volume Today</h3>
+                <div style="font-size: 2.5rem; margin-top: 0.5rem;">$1.2M</div>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--rose);">Transactions</h3>
+                <div style="font-size: 2.5rem; margin-top: 0.5rem;">{{ data['tx_count'] }}</div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 class="luxury-serif" style="margin-bottom: 1.5rem;">Global Transaction Monitor</h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--gold); color: var(--gold);">
+                        <th style="padding: 1rem;">ID</th>
+                        <th style="padding: 1rem;">Type</th>
+                        <th style="padding: 1rem;">Amount</th>
+                        <th style="padding: 1rem;">Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in data['recent_tx'] %}
+                    <tr style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 1rem;">{{ tx[0] }}</td>
+                        <td style="padding: 1rem;">{{ tx[2] }}</td>
+                        <td style="padding: 1rem;">${{ "{:,.2f}".format(tx[3]) }}</td>
+                        <td style="padding: 1rem;">{{ tx[6].strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
